@@ -88,13 +88,10 @@ public function donation(){
         try {
             $proofPath = null;
 
-            // ২. ফাইল আপলোড হ্যান্ডেল করা (যদি থাকে)
             if ($request->hasFile('payment_proof')) {
-                // public/storage/payment_proofs ফোল্ডারে সেভ হবে
                 $proofPath = $request->file('payment_proof')->store('payment_proofs', 'public');
             }
 
-            // ৩. ডাটাবেসে তথ্য সেভ করা
             UsMfsPaymentConfirmation::create([
                 'donation_id'    => $request->donation_id,
                 'method'         => $request->method,
@@ -102,10 +99,10 @@ public function donation(){
                 'sender_info'    => $request->sender_info,
                 'payment_proof'  => $proofPath,
                 'note'           => $request->note,
-                'status'         => 'pending', // ডিফল্ট স্ট্যাটাস
+                'status'         => 'pending', 
             ]);
 
-            return redirect()->route('donation') // আপনার সাকসেস রুটের নাম
+            return redirect()->route('donation') 
                 ->with('success', 'Payment details submitted! We will verify it shortly.');
 
         } catch (\Exception $e) {
